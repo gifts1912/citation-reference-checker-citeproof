@@ -1,2 +1,101 @@
-# citation-reference-checker-citeproof
+# Citation & Reference Checker · CiteProof
+
 Citation and reference checker: look up every reference in Crossref, OpenAlex and Semantic Scholar, match DOI, title, authors and year, and flag retracted, missing or wrong references. Your manuscript is parsed locally.
+
+## Features
+
+- Extract every reference from Word, PDF, BibTeX or pasted text (GB/T 7714, APA, IEEE)
+- Look each one up in Crossref first, then OpenAlex and Semantic Scholar
+- Match DOI, title, first author, year and journal field by field
+- Flag retracted papers using Crossref and Retraction Watch data
+- Mark found, details differ, not found or retracted in a table and in Word comments
+- Your manuscript is parsed on your computer; only reference details are searched
+
+# 参考文献核查与虚假引用检查 · CiteProof
+
+投稿、答辩、交付之前，把论文、学位论文或报告的参考文献逐条核验一遍：文献库里找得到吗，DOI、题名、作者、年份、期刊对不对，有没有已撤稿的论文，正文引用和参考文献表对不对得上。结论仅供参考，需人工复核。
+
+## 能做什么
+
+- **抽条目**：从 Word（.docx）、PDF（要有文字层）、BibTeX（.bib）或文本（.txt / .md / 直接粘贴）里找出参考文献表，逐条拆出题名、作者、年份、期刊、DOI。认得 GB/T 7714（[J][M][C] 等）、APA、IEEE、作者-年份制；Word 自动编号、PDF 悬挂缩进的条目都能拼对。
+- **逐条检索**：先按 DOI 和题名查 Crossref，查不到再查 OpenAlex 和 Semantic Scholar；DOI 三个库都没有时到 doi.org 查它有没有登记。只发参考文献条目本身。
+- **分项比对**：DOI、题名（相似度）、第一作者、年份、期刊逐项比，给出“一致 / 接近 / 不符”。年份差一年、期刊用缩写、作者顺序不同只提示，不算错。
+- **查撤稿**：读 Crossref 的撤稿标记（含 Retraction Watch 数据）和 OpenAlex 的撤稿标记，附撤稿日期和撤稿声明；有更正的也会提示。
+- **结论**：每条标为 **已找到 / 元数据有出入 / 未检索到 / 已撤稿**；文献库连不上或限流时标“未核验”，可以稍后接着查。不判断文献是否伪造。
+- **正文引用对照**：[3]、[2-5]、(Smith, 2020)、张三（2020）对到参考文献表，列出“正文引了、表里没有”和“表里有、正文没引”。
+- **输出**：.xlsx 核验表（逐条结论、分项比对、匹配到的记录、撤稿、正文对照、说明，写出后回读核对）；Word 文稿另存一份带批注的副本，在需要看的条目和对不上的正文引用处加批注，原文件不改。
+- **规则拆不开、按整条原文也查不到的条目**：由你正在用的模型拆字段，CiteProof 核对每个字段都能在原条目里逐字找到（不许改写、补全）后再重查。
+- **是否支撑原文（beta）**：取回被引文献的摘要，由模型判断摘要是否支撑正文那句话，并必须引用摘要原文；CiteProof 逐字核对引用，对不上的退回。摘要不代表全文，仅供参考。开放文献库没有摘要的引用句标“没有摘要，未判断”；你读全文或模型另查出版社页面得出的结论可以记进来（人工复核），导出时单独成列，写明复核人和依据来源，标明插件未核对，插件自己的结论不变。
+
+**中文文献**：知网、万方、维普没有开放接口。OpenAlex 能查到一部分中文期刊论文；查不到的中文条目会标注“需人工到中文库复核”。图书、会议论文、学位论文、灰色文献在开放库里覆盖也不全，“未检索到”不等于不存在。
+
+## 隐私
+
+文稿在本机解析和生成；只把参考文献条目（题名、作者、年份、DOI）发到公开文献库检索。补字段时交给模型的是参考文献条目；判断是否支撑时交给模型的是正文引用句和公开摘要，其中的邮箱、手机号、身份证号先换成〔邮箱1〕这样的代号。CiteProof 本身不调用任何模型。
+
+请求 Crossref 时带产品的公开联系邮箱进入礼貌池（不用你的邮箱）。核验记录存在本机 `~/.citeproof/runs/`（最多 30 份），查询结果缓存在 `~/.citeproof/cache/`（30 天），重复核验不重复请求。
+
+## 在哪里用
+
+| 宿主 | 用法 |
+| --- | --- |
+| Cursor、Claude Code、Codex | `node dist/bin/citeproof.cjs install` 登记 MCP 服务，对模型说“帮我核查这篇论文的参考文献”。工具：`check_references`、`submit_reference_fields`、`export_citation_report`、`parse_references`、`get_support_batch`、`submit_support_verdicts`、`record_manual_review`、`record_entry_review`、`open_citeproof_panel` |
+| DeepSeek Harness | 插件包 `dsh-citation-reference-checker-citeproof`：模型技能、右侧栏页面、`/citeproof file=<文稿>` 指令 |
+| 本机页面 | `node ~/.citeproof/bin/citeproof.cjs serve --open`（安装后；没安装时在源码目录用 `node dist/bin/citeproof.cjs serve --open`）：从工作目录选文件、上传或粘贴列表，看逐条结论、按结论筛选，下载 xlsx 和批注版 Word；“看示例”用的是随包的虚构论文，不联网 |
+| 命令行 | 见下 |
+
+安装（`node dist/bin/citeproof.cjs install`）只把程序放进 `~/.citeproof/bin/`，不往 PATH 里放 `citeproof` 命令，所以命令行要写全：
+
+```sh
+node ~/.citeproof/bin/citeproof.cjs serve --open                     # 打开本机页面
+node ~/.citeproof/bin/citeproof.cjs check --file 论文.docx --json    # 核验；长列表分批，没查完时提示接着查
+node ~/.citeproof/bin/citeproof.cjs continue --run <编号> --json     # 接着查（也会重查上次“未核验”的）
+node ~/.citeproof/bin/citeproof.cjs fields --run <编号> --entries fields.json   # 交模型拆好的字段（逐字核对后重查）
+node ~/.citeproof/bin/citeproof.cjs export --run <编号>              # 写 论文-引用核验.xlsx 和 论文-引用核验.docx（放在原文件旁边）
+node ~/.citeproof/bin/citeproof.cjs confirm --run <编号> --entry R03 --verdict correct --basis "出版社页面" --reviewer "导师"   # 人工确认（非 CiteProof 核对）
+node ~/.citeproof/bin/citeproof.cjs support --run <编号> --json      # beta：引用句 + 被引摘要
+node ~/.citeproof/bin/citeproof.cjs verify-support --run <编号> --verdicts v.json   # beta：交结论，逐字核对摘要引用
+node ~/.citeproof/bin/citeproof.cjs parse --file refs.bib            # 只列条目，不联网
+node ~/.citeproof/bin/citeproof.cjs demo                             # 用虚构示例跑一遍，不联网
+```
+
+想敲短命令可以自己加别名：`alias citeproof='node ~/.citeproof/bin/citeproof.cjs'`。
+
+**人工确认**：核出“元数据有出入”“未检索到”的条目，你或导师核对原文后认定其实没问题（或确实有误）时，用 `confirm`（命令行）或 `record_entry_review`（MCP 工具）记下“人工确认无误 / 人工确认有误”、依据和复核人，再导出一次：核验表最后几列和批注版 Word 那条批注的第一行会显示人工确认，标明“非 CiteProof 核对”；CiteProof 自己的结论不变。不要手改导出的文件。
+
+**试用到期**：新的核验暂停，已经核完的结果仍可导出（`export --run <编号>`）；继续核验要购买 Pro，在本机页面（`serve --open`）里登录或购买。
+
+补字段格式：`{"id":"R07","title":"…","authors":["…"],"year":2020,"venue":"…","doi":"…"}`；是否支撑格式：`{"id":"S001","verdict":"supports|partial|not_supported|cannot_tell","quotes":["摘要原文"],"note":"理由"}`。
+
+可选设置 `~/.citeproof/config.json`：`{"openalexKey": "…", "s2Key": "…"}`（OpenAlex、Semantic Scholar 的免费密钥能提高每天的额度）。`CITEPROOF_OFFLINE=1` 只用本机缓存。
+
+## 局限
+
+- OpenAlex 没有密钥时同一网络每天的免费检索额度有限（约 100 次检索）；额度用完或被限流的条目标“未核验”，可以填免费密钥或第二天接着查。
+- 条目拆分靠规则，格式很乱的参考文献表可能拆错条；请对照核验表里的“原文条目”一列。
+- “是否支撑”只看摘要，不读全文。
+- 不改写参考文献，不生成引用格式，不抓取知网等需要登录的数据库。
+
+## Install
+
+### DeepSeek Harness
+
+```bash
+dsh plugin --profile web add dsh-citation-reference-checker-citeproof
+```
+
+### Claude Code, Codex and Cursor
+
+```bash
+npx -y citation-reference-checker-citeproof-mcp@latest install
+```
+
+The same program also runs as `citeproof mcp` after install. Files stay on this computer.
+
+## Example
+
+Open the product page for a worked example and the current version: https://zhiyuanv.com/citeproof.html
+
+```bash
+citeproof --help
+```

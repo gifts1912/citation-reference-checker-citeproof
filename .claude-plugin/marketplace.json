@@ -1,0 +1,46 @@
+{
+  "name": "citeproof-marketplace",
+  "owner": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com"
+  },
+  "plugins": [
+    {
+      "name": "citeproof",
+      "source": "./packages/claude-plugin",
+      "description": "Citation and reference checker: look up every reference in Crossref, OpenAlex and Semantic Scholar, match DOI, title, authors and year, and flag retracted, missing or wrong references. Your manuscript is parsed locally.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Zhiyuan Vision",
+        "email": "contact@zhiyuanv.com",
+        "url": "https://zhiyuanv.com"
+      },
+      "license": "SEE LICENSE IN LICENSE.md",
+      "category": "productivity",
+      "homepage": "https://zhiyuanv.com/citeproof.html",
+      "repository": "https://github.com/zhiyuanvision-lang/citation-reference-checker-citeproof",
+      "keywords": [
+        "参考文献核查",
+        "虚假引用",
+        "引用检查",
+        "参考文献真实性",
+        "文献核查",
+        "参考文献",
+        "reference checker",
+        "citation checker",
+        "citation",
+        "reference",
+        "references",
+        "doi",
+        "bibliography",
+        "hallucinated citations",
+        "crossref",
+        "openalex",
+        "academic writing",
+        "deepseek",
+        "citeproof",
+        "引用核验"
+      ]
+    }
+  ]
+}

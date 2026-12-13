@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="citeproofBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </linearGradient>
+    <linearGradient id="citeproofCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#citeproofBg)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3"/>
+  <rect x="48" y="40" width="144" height="176" rx="12" fill="url(#citeproofCard)"/>
+  <text x="64" y="84" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#4F46E5">[1]</text>
+  <rect x="100" y="72" width="74" height="8" rx="4" fill="#94A3B8"/>
+  <text x="64" y="120" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#4F46E5">[2]</text>
+  <rect x="100" y="108" width="74" height="8" rx="4" fill="#94A3B8"/>
+  <text x="64" y="156" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#4F46E5">[3]</text>
+  <rect x="100" y="144" width="74" height="8" rx="4" fill="#94A3B8"/>
+  <text x="64" y="192" font-family="Menlo, monospace" font-size="18" font-weight="700" fill="#4F46E5">[4]</text>
+  <rect x="100" y="180" width="74" height="8" rx="4" fill="#94A3B8"/>
+  <circle cx="186" cy="178" r="30" fill="#22C55E" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M175.6 178 l7.800000000000001 7.800000000000001 l14.3 -16.900000000000002" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
