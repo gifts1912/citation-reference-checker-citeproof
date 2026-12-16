@@ -79,7 +79,7 @@
     "url": "https://zhiyuanv.com"
   },
   "homepage": "https://zhiyuanv.com/citeproof.html",
-  "repository": "https://github.com/zhiyuanvision-lang/citation-reference-checker-citeproof",
+  "repository": "https://github.com/gifts1912/citation-reference-checker-citeproof",
   "packageNames": {
     "harness": "dsh-citation-reference-checker-citeproof",
     "mcp": "citation-reference-checker-citeproof-mcp"
