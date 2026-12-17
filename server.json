@@ -3,7 +3,7 @@
   "name": "com.zhiyuanv/citeproof",
   "title": "Citation & Reference Checker · CiteProof",
   "description": "Citation and reference checker: look up every reference in Crossref, OpenAlex and Semantic.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "websiteUrl": "https://zhiyuanv.com/citeproof.html",
   "icons": [
     {
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "citation-reference-checker-citeproof-mcp",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "transport": {
         "type": "stdio"
       },
