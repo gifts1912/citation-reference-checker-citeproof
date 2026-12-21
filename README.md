@@ -5,7 +5,7 @@ Citation and reference checker: look up every reference in Crossref, OpenAlex an
 ## Features
 
 - Extract every reference from Word, PDF, BibTeX or pasted text (GB/T 7714, APA, IEEE)
-- Look each one up in Crossref first, then OpenAlex and Semantic Scholar
+- Look each one up in Crossref first, then DataCite (arXiv), OpenAlex and Semantic Scholar
 - Match DOI, title, first author, year and journal field by field
 - Flag retracted papers using Crossref and Retraction Watch data
 - Mark found, details differ, not found or retracted in a table and in Word comments
@@ -17,12 +17,12 @@ Citation and reference checker: look up every reference in Crossref, OpenAlex an
 
 ## 能做什么
 
-- **抽条目**：从 Word（.docx）、PDF（要有文字层）、BibTeX（.bib）或文本（.txt / .md / 直接粘贴）里找出参考文献表，逐条拆出题名、作者、年份、期刊、DOI。认得 GB/T 7714（[J][M][C] 等）、APA、IEEE、作者-年份制；Word 自动编号、PDF 悬挂缩进的条目都能拼对。
-- **逐条检索**：先按 DOI 和题名查 Crossref，查不到再查 OpenAlex 和 Semantic Scholar；DOI 三个库都没有时到 doi.org 查它有没有登记。只发参考文献条目本身。
+- **抽条目**：从 Word（.docx）、PDF（要有文字层）、BibTeX（.bib）或文本（.txt / .md / 直接粘贴）里找出参考文献表，逐条拆出题名、作者、年份、期刊、DOI。认得 GB/T 7714（[J][M][C] 等）、APA、IEEE、Nature、作者-年份制；双栏和三栏 PDF、Word 自动编号都能拼对；文献写在脚注或尾注里也能读；Zotero、Mendeley 插的引用直接用它们存在文档里的题名和 DOI。
+- **逐条检索**：先按 DOI 和题名查 Crossref，查不到再查 DataCite（arXiv 预印本、数据集）、OpenAlex 和 Semantic Scholar；DOI 哪个库都没有时到 doi.org 查它有没有登记。只发参考文献条目本身。
 - **分项比对**：DOI、题名（相似度）、第一作者、年份、期刊逐项比，给出“一致 / 接近 / 不符”。年份差一年、期刊用缩写、作者顺序不同只提示，不算错。
 - **查撤稿**：读 Crossref 的撤稿标记（含 Retraction Watch 数据）和 OpenAlex 的撤稿标记，附撤稿日期和撤稿声明；有更正的也会提示。
 - **结论**：每条标为 **已找到 / 元数据有出入 / 未检索到 / 已撤稿**；文献库连不上或限流时标“未核验”，可以稍后接着查。不判断文献是否伪造。
-- **正文引用对照**：[3]、[2-5]、(Smith, 2020)、张三（2020）对到参考文献表，列出“正文引了、表里没有”和“表里有、正文没引”。
+- **正文引用对照**：[3]、[2-5]、[ADG+20]、(Smith, 2020; Lee & Kim, 2021a,b)、张三（2020）对到参考文献表，列出“正文引了、表里没有”和“表里有、正文没引”。
 - **输出**：.xlsx 核验表（逐条结论、分项比对、匹配到的记录、撤稿、正文对照、说明，写出后回读核对）；Word 文稿另存一份带批注的副本，在需要看的条目和对不上的正文引用处加批注，原文件不改。
 - **规则拆不开、按整条原文也查不到的条目**：由你正在用的模型拆字段，CiteProof 核对每个字段都能在原条目里逐字找到（不许改写、补全）后再重查。
 - **是否支撑原文（beta）**：取回被引文献的摘要，由模型判断摘要是否支撑正文那句话，并必须引用摘要原文；CiteProof 逐字核对引用，对不上的退回。摘要不代表全文，仅供参考。开放文献库没有摘要的引用句标“没有摘要，未判断”；你读全文或模型另查出版社页面得出的结论可以记进来（人工复核），导出时单独成列，写明复核人和依据来源，标明插件未核对，插件自己的结论不变。
@@ -31,7 +31,7 @@ Citation and reference checker: look up every reference in Crossref, OpenAlex an
 
 ## 隐私
 
-文稿在本机解析和生成；只把参考文献条目（题名、作者、年份、DOI）发到公开文献库检索。补字段时交给模型的是参考文献条目；判断是否支撑时交给模型的是正文引用句和公开摘要，其中的邮箱、手机号、身份证号先换成〔邮箱1〕这样的代号。CiteProof 本身不调用任何模型。
+文稿在本机解析和生成；只把参考文献条目（题名、作者、年份、DOI）发到公开文献库检索。补字段时交给模型的是参考文献条目；判断是否支撑时交给模型的是正文引用句和公开摘要，其中的邮箱、电话、微信、QQ、证件号、银行账号和住址先换成〔邮箱1〕这样的代号。CiteProof 本身不调用任何模型。
 
 请求 Crossref 时带产品的公开联系邮箱进入礼貌池（不用你的邮箱）。核验记录存在本机 `~/.citeproof/runs/`（最多 30 份），查询结果缓存在 `~/.citeproof/cache/`（30 天），重复核验不重复请求。
 

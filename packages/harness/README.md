@@ -2,7 +2,7 @@
 
 Check the references of a paper, thesis or report inside DeepSeek Harness:
 
-- Model skill: ask "check the references of this paper"; the model runs the bundled CLI, which finds the reference list (GB/T 7714, APA, IEEE, author-date, BibTeX), looks every entry up in Crossref, then OpenAlex and Semantic Scholar, compares DOI, title, first author, year and journal, and checks Crossref / Retraction Watch for retractions. Each entry is marked found, details differ, not found or retracted.
+- Model skill: ask "check the references of this paper"; the model runs the bundled CLI, which finds the reference list (GB/T 7714, APA, IEEE, author-date, BibTeX), looks every entry up in Crossref, then DataCite (arXiv preprints), OpenAlex and Semantic Scholar, compares DOI, title, first author, year and journal, and checks Crossref / Retraction Watch for retractions. Each entry is marked found, details differ, not found or retracted.
 - In-text citations ([3], (Smith, 2020)) are matched to the list: cited but not listed, listed but never cited.
 - Entries the parser cannot split are split by the model; CiteProof checks every field against the raw entry before searching again.
 - Beta: the model judges whether a cited abstract supports the citing sentence and must quote the abstract; CiteProof checks each quote word for word.

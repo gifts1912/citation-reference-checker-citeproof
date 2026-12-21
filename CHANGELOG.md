@@ -2,24 +2,39 @@
 
 ## Unreleased
 
+## 0.1.10 (2026-12-21)
+
+- On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
+- Fixed: very long manuscripts whose reference list has no heading after it (hundreds of thousands of lines) took minutes to read; they now take under a second.
+- References are read much more accurately. Titles, authors, years and journals now come out right for far more styles (Vancouver, Nature, Chicago, ACM, German, French and Chinese lists), so fewer real papers are reported as "not found".
+- PDF: two-column papers, papers without a "References" heading, lists split across columns and pages, and accented names are read in the right order.
+- Word: citations inserted by Zotero and Mendeley are read from the data those tools store, and references written in footnotes or endnotes are checked too.
+- arXiv papers are looked up in DataCite, which registers arXiv DOIs.
+- Fewer "not checked" results: requests slow down when a library asks for it, wait as long as it says, and carry on with the other libraries when one runs out of free quota.
+- Partial retractions are recognised, and when a DOI belongs to a different paper the reason says which one.
+- In-text citations are matched in more forms: several authors in one bracket, 2018a,b, [ADG+16], names with prefixes such as "van der". Number ranges such as [256, 480] are no longer taken for citations.
+- BibTeX: more real-world .bib files are read without losing entries.
+- The exported table, the Word comments, the warnings and the built-in example follow your language.
+- Panel: opening it from a manuscript selects that manuscript, the last file you chose, uploaded or pasted is the one checked, recent checks show your local time, and the page scrolls to the result.
+- Better text contrast in light and dark, and the upload button follows the panel's language.
+- Contact details in sentences handed to the model (phone numbers in any common form, WeChat, QQ, ID, passport and bank account numbers, home addresses) are now replaced by placeholders, not just plain mobile numbers and emails. DOIs, ISBNs and page numbers are left alone.
+- Damaged or unusual PDFs no longer make the check hang.
+
 ## 0.1.9 (2026-12-21)
 
 - Recommendations: the panel offers other Yunfan tools at the same three moments as every Yunfan plugin: right after a task finishes, after a result has been on screen for a few seconds, and in the account panel's "More tools" list. One card at a time, dismissable with one click, never while you are typing or while a problem needs your attention.
 - The card's slot now docks to the bottom of the window so a counted recommendation was really on screen.
-
 
 ## 0.1.8 (2026-12-21)
 
 - VS Code: the card payment page opens beside the panel instead of over it, so paying no longer hides the panel (with two or more editor groups open it takes a tab as before).
 - Narrow panels: the refund confirmation and error messages are no longer cut off.
 
-
 ## 0.1.7 (2026-12-20)
 
 - Buying by card (outside mainland China): the card form starts loading as soon as the Pro window or the account panel appears, comes back into the panel by itself when it was slow to load, and is drawn dark in a dark panel.
 - VS Code: the card payment page opens in the editor's own browser tab (VS Code 1.109 or later) instead of sending you to the system browser.
 - An account that already has Pro is no longer handed an unpaid order.
-
 
 ## 0.1.6 (2026-12-19)
 
