@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.1.11 (2026-12-22)
+
+- Free use no longer runs out: listing the references and matching in-text citations are unlimited, and the first 10 references of each manuscript are checked free. Manuscripts with up to 10 references are free from start to export. Checking the rest and exporting longer reports need Pro. The page and every tool say how many references were not checked.
+- The built-in example is free throughout, including the export.
+- The upgrade window says what is free and what the step needs.
+- The payment window can switch between WeChat Pay and a bank card.
+
 ## 0.1.10 (2026-12-21)
 
 - On a slow or dead network the page no longer waits for the account answer: its buttons work at once, instead of after up to 8 seconds.
