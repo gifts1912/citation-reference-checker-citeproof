@@ -12,3 +12,5 @@ Check the references of a paper, thesis or report inside DeepSeek Harness:
 Files are parsed on your computer; only the reference details (title, authors, year, DOI) are sent to the public libraries. Chinese entries not found in the open libraries need a manual check in CNKI / Wanfang. Results are a reference and need human review; CiteProof does not judge whether a reference is fabricated.
 
 https://zhiyuanv.com/citeproof.html
+
+To open it without a file, click “+” in the right sidebar and pick the **CiteProof** card.
