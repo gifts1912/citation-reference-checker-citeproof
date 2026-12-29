@@ -2,6 +2,8 @@
 
 Citation and reference checker: look up every reference in Crossref, OpenAlex and Semantic Scholar, match DOI, title, authors and year, and flag retracted, missing or wrong references. Your manuscript is parsed locally.
 
+![CiteProof Live UI Demo](https://www.zhiyuanv.com/gifs/demo-citeproof-en.gif)
+
 ## Features
 
 - Extract every reference from Word, PDF, BibTeX or pasted text (GB/T 7714, APA, IEEE)
@@ -14,6 +16,8 @@ Citation and reference checker: look up every reference in Crossref, OpenAlex an
 # 参考文献核查与虚假引用检查 · CiteProof
 
 投稿、答辩、交付之前，把论文、学位论文或报告的参考文献逐条核验一遍：文献库里找得到吗，DOI、题名、作者、年份、期刊对不对，有没有已撤稿的论文，正文引用和参考文献表对不对得上。结论仅供参考，需人工复核。
+
+![文献核查·CiteProof 真实界面演示](https://www.zhiyuanv.com/gifs/demo-citeproof-zh.gif)
 
 ## 能做什么
 
