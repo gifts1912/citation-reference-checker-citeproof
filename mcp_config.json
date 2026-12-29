@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "citation-reference-checker-citeproof-mcp@0.1.22",
+        "citation-reference-checker-citeproof-mcp@0.1.23",
         "mcp"
       ]
     }

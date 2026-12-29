@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.23 (2026-12-29)
+
+- Match legacy DOIs containing nested punctuation, encoded URLs and typographic hyphens against citation records.
+
 ## 0.1.22 (2026-12-29)
 
 - Upgrade bilingual ASO display name, search keywords, real-UI documentation, and DeepSeek Harness integration metadata.
