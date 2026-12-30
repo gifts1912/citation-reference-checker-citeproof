@@ -1,6 +1,6 @@
 {
   "name": "dsh-citation-reference-checker-citeproof",
-  "version": "0.1.25",
+  "version": "0.1.26",
   "description": "Citation and reference checker: verify bibliography entries in Crossref, DataCite (arXiv), OpenAlex and Semantic Scholar by DOI, title and year, flagging hallucinated citations, retractions or errors locally.",
   "homepage": "https://zhiyuanv.com/citeproof.html",
   "repository": {
